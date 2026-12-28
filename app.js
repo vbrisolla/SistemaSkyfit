@@ -33,7 +33,7 @@ function show(a){
 <div class="cols"><div class="med">${a.v?`<figure class="vid"><video src="videos/${a.v}.mp4" poster="videos/${a.v}.jpg" controls muted loop playsinline preload="metadata" aria-label="Vídeo: ${esc(a.nome)}"></video><figcaption>Movimento completo<span>Animação de teste. O vídeo gravado na academia entra aqui.</span></figcaption></figure>`:''}<figure class="vid${a.v?' min':''}">${body(a.m)}<figcaption>${a.m.map(k=>NM[k]).join(', ')}<span>${a.v?'Músculos mais usados.':'O vídeo do exercício entra neste espaço.'}</span></figcaption></figure></div>
 <div><section class="adj"><h2>Antes, ajuste a máquina</h2><p>${esc(a.adj)}</p></section><h2>Como fazer</h2><ol>${a.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h2>Evite</h2><ul>${a.er.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
 <p class="stop">Sentiu dor? Pare e chame um professor.</p></div></div>`;
-  const v=$('page').querySelector('video');if(v&&!matchMedia('(prefers-reduced-motion:reduce)').matches){v.muted=true;v.play().catch(()=>{})}
+  const v=$('page').querySelector('video');if(v&&!matchMedia('(prefers-reduced-motion:reduce)').matches){v.muted=true;v.play().catch(()=>addEventListener('touchend',()=>v.isConnected&&v.play().catch(()=>{}),{once:true}))}
 }
 function route(){
   const m=/^#a0*(\d+)$/.exec(location.hash)||(!location.hash&&/^\/a0*(\d+)\/?$/.exec(location.pathname)),a=m&&M.find(x=>x.n===+m[1]),was=$('ap').hidden;
