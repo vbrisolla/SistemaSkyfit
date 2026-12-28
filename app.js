@@ -46,5 +46,6 @@ $('q').addEventListener('input',()=>{list();if(scrollY>150)scrollTo(0,document.q
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const l=$('list').querySelector('a');if(l&&$('q').value.trim()&&(find($('q').value).hit||$('list').children.length===1)){e.preventDefault();location.hash=l.getAttribute('href')}else $('q').blur()}});
 const clear=f=>{$('q').value='';if(f)g='Todos';chips();list()};
 $('clr').addEventListener('click',()=>{clear();$('q').focus()});$('all').addEventListener('click',()=>clear(1));
+$('home').addEventListener('click',()=>{clear(1);y=0}); // logo: tela inicial, com a busca limpa
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g=b.textContent;const x=$('chips').scrollLeft;chips();$('chips').scrollLeft=x;list()});
 addEventListener('hashchange',route);
