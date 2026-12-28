@@ -38,11 +38,11 @@ function show(a){
 function route(){
   const m=/^#a0*(\d+)$/.exec(location.hash)||(!location.hash&&/^\/a0*(\d+)\/?$/.exec(location.pathname)),a=m&&M.find(x=>x.n===+m[1]),was=$('ap').hidden;
   if(m&&!a){$('q').value=m[1];list()}
-  if(a){if(was)y=scrollY;show(a)}else $('page').textContent=''; // para o vídeo ao sair
-  $('ap').hidden=!a;$('busca').hidden=!!a;scrollTo(0,a?0:y);
+  if(a){if(was)y=$('tela').scrollTop;show(a)}else $('page').textContent=''; // para o vídeo ao sair
+  $('ap').hidden=!a;$('busca').hidden=!!a;$('tela').scrollTop=a?0:y;
 }
 $('q').value=q;chips();list();route();
-$('q').addEventListener('input',()=>{list();if(scrollY>150)scrollTo(0,document.querySelector('.top').offsetHeight)});
+$('q').addEventListener('input',()=>{list();const t=$('tela'),h=document.querySelector('.top').offsetHeight;if(t.scrollTop>h)t.scrollTop=h});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const l=$('list').querySelector('a');if(l&&$('q').value.trim()&&(find($('q').value).hit||$('list').children.length===1)){e.preventDefault();location.hash=l.getAttribute('href')}else $('q').blur()}});
 const clear=f=>{$('q').value='';if(f)g='Todos';chips();list()};
 $('clr').addEventListener('click',()=>{clear();$('q').focus()});$('all').addEventListener('click',()=>clear(1));
