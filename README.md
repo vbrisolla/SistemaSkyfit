@@ -16,7 +16,7 @@ Os desenhos da lista ficam em `miniaturas.js`, pelo número do aparelho. Ao troc
 ## Colocar um vídeo
 
 1. Salve `nome.mp4` e a capa `nome.jpg` em `videos/`.
-2. Em `dados.js`, coloque `'nome'` como último item da linha do aparelho, como na Rosca Scott.
+2. Em `dados.js`, coloque `'nome'` como último item da linha do aparelho, como nos outros. Para trocar uma animação pelo vídeo gravado, basta salvar por cima com o mesmo nome.
 
 ## Vercel
 
