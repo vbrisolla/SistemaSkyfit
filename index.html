@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aparelhos da academia</title>
+<meta name="claude:search" content="Guia de aparelhos de academia para celular. A pessoa busca o aparelho pelo número ou pelo nome, filtra por parte do corpo e abre a página com ajuste, passo a passo, erros comuns e desenho dos músculos usados. Visual azul-marinho e vermelho, com placas numeradas. Protótipo de guia de musculação com entrada por NFC e QR code.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<main id="busca">
+<header class="top"><div class="in"><img src="img/logo.png" alt="Skyfit"><div><h1>Qual aparelho você vai usar?</h1><p>Digite o número que está na máquina ou o nome.</p></div></div></header>
+<div class="find"><div class="in"><label class="box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" enterkeyhint="go" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Ex.: 12 ou leg press" aria-label="Número ou nome do aparelho"><button id="clr" type="button" aria-label="Limpar busca" hidden>×</button></label></div></div>
+<div class="chips" id="chips" role="group" aria-label="Parte do corpo"></div>
+<div class="in"><p id="count" role="status"></p><ul id="list"></ul>
+<div id="none" hidden><p id="nmsg"></p><button type="button" id="all">Ver todos os aparelhos</button></div></div>
+</main>
+
+<main id="ap" hidden>
+<div class="bar"><div class="in"><a href="#busca"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Buscar outro aparelho</a><img src="img/logo.png" alt="Skyfit"></div></div>
+<div class="in" id="page"></div></main>
+<footer class="proto"><div class="in"><p>Protótipo para apresentação, sem vínculo oficial com a Skyfit. A numeração e os aparelhos são exemplos, e os textos precisam da revisão de um profissional de educação física.</p></div></footer>
+
+<script src="dados.js"></script>
+<script src="app.js"></script></body></html>
