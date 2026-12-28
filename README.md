@@ -11,6 +11,8 @@ Abrir no computador: dois cliques em `index.html`. O endereço `/a12` só funcio
 
 Tudo fica em `dados.js`, uma linha por aparelho.
 
+Os desenhos da lista ficam em `miniaturas.js`, pelo número do aparelho. Ao trocar um número em `dados.js`, troque lá também.
+
 ## Colocar um vídeo
 
 1. Salve `nome.mp4` e a capa `nome.jpg` em `videos/`.

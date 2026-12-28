@@ -13,7 +13,7 @@ function find(t){ // número digitado: o exato vem primeiro; depois os que come�
 function list(){
   const t=$('q').value,{hit,r,num}=find(t);try{sessionStorage.setItem('busca',t)}catch{}
   $('clr').hidden=!t;$('chips').hidden=!!num;
-  $('list').innerHTML=r.map(a=>`<li${a===hit?' class="hit"':''}><a href="#a${a.n}"><span class="n">${a.n}</span><span><b>${esc(a.nome)}</b><small>${a===hit?'Toque para ver como usar':esc(a.g)}</small></span></a></li>`).join('');
+  $('list').innerHTML=r.map(a=>`<li${a===hit?' class="hit"':''}><a href="#a${a.n}"><span class="n">${a.n}</span><span><b>${esc(a.nome)}</b><small>${a===hit?'Toque para ver como usar':esc(a.g)}</small></span>${MINI(a.n)}</a></li>`).join('');
   $('none').hidden=r.length>0;$('nmsg').textContent=num?`Não achamos o aparelho ${t.trim()}. Confira o número na máquina ou tente pelo nome.`:`Nada encontrado para “${t.trim()}”${g==='Todos'?'':' em '+g}. Tente o número que está na máquina.`;
   $('count').textContent=!r.length?'':num&&!hit?`Nenhum aparelho com o número ${t.trim()}. Parecidos:`:r.length+(r.length===1?' aparelho':' aparelhos');
 }
